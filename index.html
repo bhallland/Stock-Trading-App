@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Trading Practice</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="trading.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <p class="eyebrow">LEARN BY DOING</p>
+      <h1>Stock Trading Practice</h1>
+      <p>Practice the basics with $10,000 in virtual cash. No real money is involved.</p>
+    </div>
+  </header>
+  <main class="container">
+    <section class="notice">
+      <strong>Simulation only.</strong> These are fictional stocks with fixed sample prices, not live market data. This is educational, not financial advice.
+    </section>
+    <section aria-labelledby="guide-title">
+      <h2 id="guide-title">Your quick-start guide</h2>
+      <ol class="guide">
+        <li><strong>Choose a stock.</strong> A share represents a small piece of a company. Select a fictional company below.</li>
+        <li><strong>Buy shares.</strong> Enter a whole number and buy. The total cost comes out of your virtual cash.</li>
+        <li><strong>Review your portfolio.</strong> Your holdings show how many shares you own and their sample value.</li>
+        <li><strong>Try selling.</strong> Sell shares you own to return their sample value to your cash balance. Real prices change, so actual investments can gain or lose value.</li>
+      </ol>
+    </section>
+    <div class="grid">
+      <section class="card" aria-labelledby="trade-title">
+        <h2 id="trade-title">Place a practice trade</h2>
+        <form id="trade-form">
+          <label for="stock">Fictional stock</label>
+          <select id="stock" name="stock"></select>
+          <label for="quantity">Number of shares</label>
+          <input id="quantity" name="quantity" type="number" min="1" step="1" value="1" required>
+          <p id="estimate" class="muted"></p>
+          <div class="buttons">
+            <button type="submit" name="action" value="buy">Buy shares</button>
+            <button type="submit" name="action" value="sell" class="secondary">Sell shares</button>
+          </div>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+      <section class="card" aria-labelledby="portfolio-title">
+        <h2 id="portfolio-title">Your virtual portfolio</h2>
+        <dl class="balances">
+          <div><dt>Cash</dt><dd id="cash"></dd></div>
+          <div><dt>Holdings value</dt><dd id="holdings-value"></dd></div>
+          <div><dt>Total value</dt><dd id="total-value"></dd></div>
+        </dl>
+        <h3>Holdings</h3>
+        <ul id="holdings"></ul>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="history-title">
+      <h2 id="history-title">Practice trade history</h2>
+      <ul id="history"></ul>
+      <button id="reset" type="button" class="secondary">Reset practice account</button>
+      <p id="storage-message" class="muted" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
